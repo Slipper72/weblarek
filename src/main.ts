@@ -1,11 +1,12 @@
 import './scss/styles.scss';
 
-import { Buyer } from './components/base/Models/Buyer';
-import { Catalog } from './components/base/Models/Catalog';
-import { Cart } from './components/base/Models/Cart';
+import { Buyer } from './components/Buyer';
+import { Catalog } from './components/Catalog';
+import { Cart } from './components/Cart';
 import { apiProducts } from '../src/utils/data';
 import { Api } from './components/base/Api';
-import { ApiClient } from './components/base/Api';
+import { ApiClient } from './components/ApiClient';
+import { API_URL } from './utils/constants';
 
 const catalogModel = new Catalog();
 
@@ -63,8 +64,10 @@ console.log('Данные покупателя целиком:', buyerModel.getD
 
 buyerModel.setData({ email: 'new@test.ru' });
 console.log('После обновления только email:', buyerModel.getData());
+buyerModel.clear();
+console.log('После очистки:', buyerModel.getData());
 
-const api = new Api(`${import.meta.env.VITE_API_ORIGIN}/api`, {
+const api = new Api(API_URL, {
   headers: { 'Content-Type': 'application/json' },
 });
 const apiClient = new ApiClient(api);

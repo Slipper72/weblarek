@@ -41,3 +41,5 @@ export interface IOrderResponse {
   id: string;
   total: number;
 }
+
+export type ErrorValidate = Partial<Record<keyof IBuyer, string>>;

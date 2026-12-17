@@ -1,4 +1,4 @@
-import type { IBuyer, TPayment } from "../../../types";
+import type { IBuyer, TPayment, ErrorValidate } from '../types';
 
 export class Buyer {
   private payment: TPayment | '';
@@ -36,14 +36,14 @@ export class Buyer {
     this.address = '';
   }
 
-  validate(): Partial<Record<keyof IBuyer, string>> {
-  const errors: Partial<Record<keyof IBuyer, string>> = {};
+  validate(): ErrorValidate {
+    const errors: ErrorValidate = {};
 
-  if (!this.payment) errors.payment = 'Не выбран способ оплаты';
-  if (!this.email) errors.email = 'Укажите email';
-  if (!this.phone) errors.phone = 'Укажите телефон';
-  if (!this.address) errors.address = 'Укажите адрес доставки';
+    if (!this.payment) errors.payment = 'Не выбран способ оплаты';
+    if (!this.email) errors.email = 'Укажите email';
+    if (!this.phone) errors.phone = 'Укажите телефон';
+    if (!this.address) errors.address = 'Укажите адрес доставки';
 
-  return errors;
-}
+    return errors;
+  }
 }

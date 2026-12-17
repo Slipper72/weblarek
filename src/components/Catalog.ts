@@ -1,4 +1,6 @@
-import type { IProduct } from '../../../types';
+
+
+import type { IProduct } from '../types';
 
 export class Catalog {
   private products: IProduct[];
